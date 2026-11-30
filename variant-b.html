@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOLDEN — вариант B «Объекты на весь экран»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rail:#1647E8;--rail-d:#0F36B8;--ink:#0D1117;--paper:#F5F6F8;--muted:#6B7480;--line:#DADFE5;--pad:clamp(16px,3.4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+
+/* вертикальная полоса-меню */
+.rail{position:fixed;left:0;top:0;bottom:0;width:68px;background:var(--rail);z-index:30;display:flex;flex-direction:column;align-items:center;padding:22px 0;gap:26px;color:#fff}
+.rail button,.rail a{background:none;border:0;color:#fff;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;transition:background .25s}
+.rail button:hover,.rail a:hover{background:var(--rail-d)}
+.rail .sp{flex:1}
+.rail small{font-size:12px;letter-spacing:.1em;opacity:.85}
+.burger i{display:block;width:22px;height:2px;background:#fff;margin:5px 0}
+
+/* первый экран со сменой кадров */
+.hero{position:relative;height:100vh;min-height:620px;margin-left:68px;overflow:hidden;color:#fff;background:#0b0f14}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.slide.on img{animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,18,.78) 0%,rgba(8,12,18,.35) 48%,rgba(8,12,18,.1) 100%),linear-gradient(0deg,rgba(8,12,18,.7),rgba(8,12,18,0) 45%);pointer-events:none}
+
+.nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:56px;padding:34px var(--pad)}
+.nav img{height:30px}
+.nav ul{display:flex;gap:38px;list-style:none;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.nav ul a{opacity:.9;transition:opacity .2s}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav .ph{margin-left:auto;font-size:15px;font-weight:500;white-space:nowrap}
+
+.title{position:absolute;z-index:5;left:var(--pad);right:var(--pad);top:34%;max-width:15em;font-weight:300;font-size:clamp(34px,4.4vw,68px);line-height:1.12;letter-spacing:-.01em}
+.title span{display:block;opacity:0;transform:translateY(24px);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.title span:nth-child(2){animation-delay:.12s}
+@keyframes up{to{opacity:1;transform:none}}
+
+.caption{position:absolute;z-index:5;left:var(--pad);bottom:72px;width:min(380px,calc(100% - 2*var(--pad)))}
+.caption .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.caption p{font-size:19px;line-height:1.4;font-weight:500;margin-top:10px;min-height:3.9em;transition:opacity .5s}
+.caption .bar{height:2px;background:rgba(255,255,255,.25);margin-top:18px;position:relative;overflow:hidden}
+.caption .bar b{position:absolute;inset:0;background:var(--rail);transform-origin:left;transform:scaleX(0)}
+.caption .bar b.run{animation:bar 7s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.counter{position:absolute;z-index:5;right:var(--pad);bottom:72px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500}
+.counter button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font-size:18px;transition:background .25s}
+.counter button:hover{background:rgba(255,255,255,.18)}
+.counter .num{min-width:64px;text-align:center;letter-spacing:.06em}
+.down{position:absolute;z-index:5;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;font-weight:600;letter-spacing:.16em;text-align:center}
+.down::after{content:"";display:block;width:10px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin:8px auto 0;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(5px) rotate(45deg)}}
+
+/* следующий блок — цифры и направления */
+main{margin-left:68px}
+.figures{display:grid;grid-template-columns:2.2fr repeat(4,1fr);gap:0;padding:clamp(56px,9vh,110px) var(--pad);border-bottom:1px solid var(--line);align-items:end}
+.figures h2{font-weight:300;font-size:clamp(28px,2.6vw,40px);line-height:1.15;padding-right:32px}
+.fig{padding:0 24px;border-left:1px solid var(--line)}
+.fig b{display:block;font-weight:300;font-size:clamp(40px,4.4vw,72px);letter-spacing:-.03em;line-height:1;color:var(--rail)}
+.fig span{display:block;margin-top:12px;font-size:14px;line-height:1.45;color:var(--muted)}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line)}
+.dir{position:relative;background:#fff;padding:36px var(--pad) 40px clamp(24px,2.6vw,40px);min-height:250px;display:flex;flex-direction:column;overflow:hidden;transition:color .35s}
+.dir::before{content:"";position:absolute;inset:0;background:var(--rail);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dir:hover{color:#fff}.dir:hover::before{transform:none}
+.dir>*{position:relative}
+.dir .n{font-size:13px;letter-spacing:.12em;color:var(--muted);transition:color .35s}
+.dir:hover .n,.dir:hover p{color:rgba(255,255,255,.8)}
+.dir h3{font-weight:400;font-size:26px;margin-top:auto;padding-top:48px}
+.dir p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:10px;transition:color .35s}
+.note{padding:22px var(--pad) 40px;color:var(--muted);font-size:13px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+@media (max-width:1100px){.nav ul{display:none}.figures{grid-template-columns:1fr 1fr}.figures h2{grid-column:1/-1;margin-bottom:36px}.fig{margin-top:28px}.dirs{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){
+  .rail{top:auto;right:0;width:auto;height:60px;flex-direction:row;padding:0 14px;justify-content:space-between}.rail .sp{display:none}
+  .hero,main{margin-left:0}.hero{height:100svh}.nav{padding:20px var(--pad)}.nav img{height:24px}.nav .ph{font-size:14px}
+  .title{top:22%}.caption{bottom:130px}.counter{bottom:76px;left:var(--pad);right:auto}.down{display:none}
+  .figures{grid-template-columns:1fr}.fig{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.dirs{grid-template-columns:1fr}
+  body{padding-bottom:60px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <button class="burger" aria-label="Меню"><span><i></i><i></i><i></i></span></button>
+  <a href="tel:88005110132" aria-label="Позвонить"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a>
+  <span class="sp"></span>
+  <small>RU</small>
+  <a href="#" aria-label="Поиск"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+</aside>
+
+<section class="hero" id="hero">
+  <div class="slide on"><img src="assets/img/rack-warehouse.jpg" alt="" style="object-position:50% 30%"></div>
+  <div class="slide"><img src="assets/img/conveyor.webp" alt=""></div>
+  <div class="slide"><img src="assets/img/food-top.jpg" alt=""></div>
+  <div class="slide"><img src="assets/img/meat-chamber.jpg" alt=""></div>
+  <div class="slide"><img src="assets/img/warehouse-aisle.jpg" alt=""></div>
+
+  <nav class="nav">
+    <img src="assets/img/holden-logo-light.png" alt="HOLDEN">
+    <ul><li><a href="#">Решения</a></li><li><a href="#">Отрасли</a></li><li><a href="#">Объекты</a></li><li><a href="#">Компания</a></li><li><a href="#">Контакты</a></li></ul>
+    <a class="ph" href="tel:88005110132">8 800 511-01-32</a>
+  </nav>
+
+  <h1 class="title"><span>Промышленный холод</span><span>для заводов, складов и&nbsp;линий заморозки</span></h1>
+
+  <div class="caption" aria-live="polite">
+    <div class="k" id="k">Объект · Приморский край</div>
+    <p id="cap">Портовый холодильный склад рыбы: 4&nbsp;490&nbsp;м², высотные стеллажи, морозильные камеры с обогревом пола</p>
+    <div class="bar"><b id="bar" class="run"></b></div>
+  </div>
+  <div class="counter">
+    <button id="prev" aria-label="Предыдущий объект">←</button>
+    <span class="num" id="num">01 / 05</span>
+    <button id="next" aria-label="Следующий объект">→</button>
+  </div>
+  <a class="down" href="#more">О КОМПАНИИ</a>
+</section>
+
+<main id="more">
+  <section class="figures">
+    <h2>Проектируем, производим и запускаем системы холода полного цикла</h2>
+    <div class="fig"><b>1991</b><span>с этого года работает инженерная команда</span></div>
+    <div class="fig"><b>240+</b><span>объектов в референс-листе</span></div>
+    <div class="fig"><b>11</b><span>офисов: Москва и 10 регионов</span></div>
+    <div class="fig"><b>36</b><span>месяцев расширенной гарантии</span></div>
+  </section>
+  <section class="dirs">
+    <a class="dir" href="#"><span class="n">01</span><h3>Холодоснабжение</h3><p>Агрегаты, централи, чиллеры до 2&nbsp;000&nbsp;кВт</p></a>
+    <a class="dir" href="#"><span class="n">02</span><h3>Шоковая заморозка</h3><p>Камеры, плиточные аппараты, туннели — до 48&nbsp;т/сут</p></a>
+    <a class="dir" href="#"><span class="n">03</span><h3>Спирали и туннели</h3><p>Охлаждение и заморозка в линии до 1&nbsp;500&nbsp;кг/ч</p></a>
+    <a class="dir" href="#"><span class="n">04</span><h3>Холодильные склады</h3><p>Морозильные и мультитемпературные склады, РЦ</p></a>
+    <a class="dir" href="#"><span class="n">05</span><h3>Автоматизация</h3><p>Щиты управления, диспетчеризация, мониторинг</p></a>
+    <a class="dir" href="#"><span class="n">06</span><h3>Сервис</h3><p>Монтаж, пусконаладка, ТО и модернизация</p></a>
+  </section>
+  
+</main>
+
+<script>
+const S=[
+ ["Объект · Приморский край","Портовый холодильный склад рыбы: 4 490 м², высотные стеллажи, морозильные камеры с обогревом пола"],
+ ["Объект · Московская область","Хлебозавод замороженной выпечки: спиральная заморозка 1 500 кг/ч при −40 °C"],
+ ["Объект · Северный Кавказ","Фруктохранилище с линиями сортировки и упаковки"],
+ ["Объект · Новосибирская область","Мясокомбинат: камеры охлаждения полутуш и шоковой заморозки"],
+ ["Объект · Московская область","Фармацевтический склад: высотное хранение при +2…+8 °C"]
+];
+const slides=[...document.querySelectorAll('.slide')],k=document.getElementById('k'),cap=document.getElementById('cap'),num=document.getElementById('num'),bar=document.getElementById('bar');
+let i=0,t;
+function go(n){slides[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');
+  cap.style.opacity=0;setTimeout(()=>{k.textContent=S[i][0];cap.textContent=S[i][1];cap.style.opacity=1},250);
+  num.textContent=String(i+1).padStart(2,'0')+' / 0'+slides.length;
+  bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');clearTimeout(t);t=setTimeout(()=>go(i+1),7000)}
+document.getElementById('next').onclick=()=>go(i+1);document.getElementById('prev').onclick=()=>go(i-1);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setTimeout(()=>go(1),7000);
+</script>
+
+<style>
+.vsw{position:fixed;z-index:999;right:16px;bottom:calc(16px + var(--vsw-b,0px));display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;
+ background:rgba(14,18,24,.86);backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(0,0,0,.5);font:500 13px Onest,system-ui,sans-serif}
+.vsw a{color:#cfd6dd;text-decoration:none;padding:8px 12px;border-radius:999px;line-height:1}
+.vsw a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.vsw a.on{background:#fff;color:#0b1622}
+@media (max-width:720px){.vsw{left:50%;right:auto;transform:translateX(-50%)}}
+@media (max-width:720px){.vsw{top:64px;bottom:auto}}
+</style>
+<nav class="vsw" aria-label="Варианты"><a href="index.html">Все</a><a href="variant-a.html">A</a><a href="variant-b.html" class=on>B</a><a href="variant-c.html">C</a></nav>
+</body>
+</html>

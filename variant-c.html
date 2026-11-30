@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOLDEN — вариант C «Инженерный продукт»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F4;--card:#FFFFFF;--ink:#0B1622;--muted:#5D6B78;--line:#D5DCE3;--blue:#0A5CFF;--ice:#D9ECFF;--pad:clamp(16px,3vw,48px);--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:96px 96px;background-position:-1px -1px}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* плавающая шапка */
+.top{position:sticky;top:14px;z-index:20;margin:14px var(--pad) 0;display:flex;align-items:center;gap:36px;padding:12px 12px 12px 24px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border:1px solid rgba(213,220,227,.9);border-radius:18px;box-shadow:0 10px 30px -18px rgba(11,22,34,.35)}
+.top img{height:26px}
+.top nav{display:flex;gap:6px;font-size:15px;font-weight:500}
+.top nav a{padding:9px 14px;border-radius:10px;transition:background .2s}
+.top nav a:hover{background:#EEF2F6}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:18px}
+.top .ph{font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--blue);box-shadow:0 12px 24px -12px var(--blue)}
+.btn.line{background:#fff;border:1px solid var(--line)}
+.btn.line:hover{border-color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,3vw,48px);padding:clamp(40px,7vh,84px) var(--pad) 40px;align-items:center}
+.crumb{display:inline-flex;gap:10px;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.crumb b{width:7px;height:7px;border-radius:2px;background:var(--blue)}
+h1{font-weight:650;font-size:clamp(38px,4.6vw,74px);line-height:1.02;letter-spacing:-.035em;margin-top:22px}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:var(--muted);margin-top:22px;max-width:32em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.trust div b{display:block;font-size:26px;font-weight:650;letter-spacing:-.02em}
+.trust div span{font-size:13px;color:var(--muted)}
+
+.stage{position:relative;aspect-ratio:1/0.86}
+.photo{position:absolute;inset:0 0 0 8%;border-radius:28px;overflow:hidden;background:#dfe6ee;box-shadow:0 40px 80px -40px rgba(11,22,34,.45)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border:1px solid rgba(213,220,227,.9);border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px -20px rgba(11,22,34,.45);animation:float 6s ease-in-out infinite}
+.chip .v{font-size:28px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.chip .v small{font-size:15px;font-weight:500;color:var(--muted)}
+.chip.c1{left:0;top:9%}
+.chip.c2{right:-2%;top:40%;animation-delay:-2s}
+.chip.c3{left:3%;bottom:7%;animation-delay:-4s;display:flex;gap:14px;align-items:center}
+@keyframes float{50%{transform:translateY(-8px)}}
+.spark{width:120px;height:38px}
+.spark path{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:240;stroke-dashoffset:240;animation:draw 2.4s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:7px;height:7px;border-radius:50%;background:#18B26B;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* как это работает */
+.how{margin:0 var(--pad) 40px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,44px)}
+.how-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.how h2{font-weight:650;font-size:clamp(28px,2.8vw,44px);letter-spacing:-.03em}
+.tabs{display:flex;gap:6px;background:#EEF2F6;padding:5px;border-radius:12px}
+.tabs button{border:0;background:none;padding:10px 16px;border-radius:9px;font:500 14px Onest,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px rgba(11,22,34,.3)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 10px,transparent 10px 18px);opacity:.35}
+.flow::after{content:"";position:absolute;left:0;top:27px;height:2px;width:0;background:var(--blue);animation:fill 3.2s .4s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes fill{to{width:100%}}
+.step{position:relative;padding-right:20px}
+.step .dot{width:56px;height:56px;border-radius:16px;background:var(--ice);color:var(--blue);display:grid;place-items:center;font-family:var(--mono);font-weight:500;position:relative;z-index:1;border:4px solid #fff;transition:background .3s,color .3s}
+.step:hover .dot{background:var(--blue);color:#fff}
+.step h3{font-size:19px;font-weight:600;margin-top:18px}
+.step .t{font-family:var(--mono);font-size:13px;color:var(--blue);margin-top:6px}
+.step p{font-size:14px;line-height:1.5;color:var(--muted);margin-top:10px}
+.note{padding:0 var(--pad) 40px;color:var(--muted);font-size:13px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+@media (max-width:1100px){.top nav{display:none}.hero{grid-template-columns:1fr}.stage{max-width:720px}.flow{grid-template-columns:1fr 1fr;row-gap:32px}.flow::before,.flow::after{display:none}}
+@media (max-width:620px){.top .ph{display:none}.top{gap:12px;padding-left:16px}.top img{height:22px}.top .btn{padding:11px 14px;font-size:14px}
+  .stage{aspect-ratio:1/1.05}.photo{inset:0}.chip .v{font-size:22px}.chip.c2{right:8px}.spark{width:80px}.flow{grid-template-columns:1fr}.tabs{width:100%;overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spark path{stroke-dashoffset:0}.flow::after{width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="assets/img/holden-logo-dark.png" alt="HOLDEN">
+  <nav><a href="#">Решения</a><a href="#">Отрасли</a><a href="#">Объекты</a><a href="#">Компания</a><a href="#">Контакты</a></nav>
+  <div class="r"><a class="ph" href="tel:88005110132">8 800 511-01-32</a><a class="btn dark" href="#">Обсудить проект</a></div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="crumb mono"><b></b>HOLDEN / промышленный холод</span>
+    <h1>Охлаждение, заморозка и хранение — <em>одной инженерной системой</em></h1>
+    <p class="lead">Считаем тепловую нагрузку, подбираем оборудование, производим агрегаты и запускаем линию. Один подрядчик — от продукта на выходе из печи до паллеты в морозильном складе.</p>
+    <div class="ctas"><a class="btn dark" href="#">Рассчитать проект →</a><a class="btn line" href="#how">Как это работает</a></div>
+    <div class="trust">
+      <div><b>с 1991</b><span>инженерная команда</span></div>
+      <div><b>240+</b><span>объектов в референс-листе</span></div>
+      <div><b>36 мес.</b><span>гарантия и сервис</span></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="photo"><img src="assets/img/spiral-belt.jpg" alt="Загрузочное окно туннеля заморозки"></div>
+    <div class="chip c1"><div class="mono">Производительность</div><div class="v"><span data-to="1500">0</span> <small>кг/ч</small></div></div>
+    <div class="chip c2"><div class="mono">Продукт на выходе</div><div class="v"><span data-to="-18">0</span> <small>°C</small></div></div>
+    <div class="chip c3"><div><div class="mono live"><i></i>Мониторинг</div><div class="v"><span data-to="-40">0</span> <small>°C в камере</small></div></div>
+      <svg class="spark" viewBox="0 0 120 38"><path d="M2 30 L18 26 L30 28 L44 18 L58 21 L72 12 L86 14 L100 7 L118 9"/></svg></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="how-head">
+    <div><div class="mono">Как это работает</div><h2>Холод в линии — пять шагов</h2></div>
+    <div class="tabs" role="tablist"><button class="on">Хлеб и выпечка</button><button>Мясо и рыба</button><button>Склады и РЦ</button></div>
+  </div>
+  <div class="flow">
+    <div class="step"><div class="dot">01</div><h3>Продукт</h3><div class="t">охлаждение 1 500 кг/ч</div><p>Охлаждение после печи в спиральном конвейере.</p></div>
+    <div class="step"><div class="dot">02</div><h3>Заморозка</h3><div class="t">−40 °C · 1 500 кг/ч</div><p>Спиральная камера или туннель шоковой заморозки.</p></div>
+    <div class="step"><div class="dot">03</div><h3>Холодоснабжение</h3><div class="t">агрегат 168 кВт</div><p>Винтовые агрегаты, конденсаторы, автоматика.</p></div>
+    <div class="step"><div class="dot">04</div><h3>Хранение</h3><div class="t">−18 °C</div><p>Морозильный склад с обогревом пола и стеллажами.</p></div>
+    <div class="step"><div class="dot">05</div><h3>Сервис</h3><div class="t">онлайн-мониторинг</div><p>Диспетчеризация, ТО, расширенная гарантия.</p></div>
+  </div>
+</section>
+
+
+<script>
+const ease=t=>1-Math.pow(1-t,3);
+document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,d=1600,s=performance.now();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to.toLocaleString('ru-RU').replace('-','−');return}
+  (function f(n){const p=Math.min((n-s)/d,1),v=Math.round(to*ease(p));el.textContent=v.toLocaleString('ru-RU').replace('-','−');if(p<1)requestAnimationFrame(f)})(s)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+</script>
+
+<style>
+.vsw{position:fixed;z-index:999;right:16px;bottom:calc(16px + var(--vsw-b,0px));display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;
+ background:rgba(14,18,24,.86);backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(0,0,0,.5);font:500 13px Onest,system-ui,sans-serif}
+.vsw a{color:#cfd6dd;text-decoration:none;padding:8px 12px;border-radius:999px;line-height:1}
+.vsw a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.vsw a.on{background:#fff;color:#0b1622}
+@media (max-width:720px){.vsw{left:50%;right:auto;transform:translateX(-50%)}}
+</style>
+<nav class="vsw" aria-label="Варианты"><a href="index.html">Все</a><a href="variant-a.html">A</a><a href="variant-b.html">B</a><a href="variant-c.html" class=on>C</a></nav>
+</body>
+</html>
