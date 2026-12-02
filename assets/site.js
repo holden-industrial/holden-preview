@@ -66,10 +66,10 @@
 
   // просмотр фото объекта
   const lb = document.getElementById('lb');
-  document.querySelectorAll('.ophoto').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('button.ophoto').forEach(b => b.addEventListener('click', () => {
     if (!lb || !lb.showModal) return;
     const ph = JSON.parse(b.dataset.ph), title = b.dataset.t, im = lb.querySelector('img'), fc = lb.querySelector('figcaption');
-    let j = 0;
+    let j = +(b.dataset.i || 0);
     const show = () => { im.src = 'assets/img/' + ph[j]; im.alt = title; fc.textContent = title + (ph.length > 1 ? ' · ' + (j + 1) + ' / ' + ph.length : ''); };
     lb.querySelector('.pv').hidden = lb.querySelector('.nx').hidden = ph.length < 2;
     lb.querySelector('.pv').onclick = () => { j = (j - 1 + ph.length) % ph.length; show(); };
