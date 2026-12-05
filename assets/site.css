@@ -263,6 +263,10 @@ main{margin-left:68px}
 .foot a:hover{color:#fff}
 .f-b{font-size:13px;color:#9AA5B1;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
 
+/* меню из 8 пунктов (05.12.2026): плотнее на средних экранах, телефон — в боковой панели */
+.nav .logo{flex-shrink:0}
+@media (max-width:1400px){.nav{gap:32px}.nav ul{gap:22px;letter-spacing:.08em}.sbar ul{gap:22px}}
+@media (max-width:1320px){.nav .ph{display:none}}
 /* адаптив */
 @media (max-width:1180px){
   .nav ul,.sbar ul{display:none}

@@ -97,3 +97,5 @@ a.card:hover{background:var(--paper)}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
   .chips .chip{flex:0 0 auto}
 }
+
+.tile b{hyphens:auto;overflow-wrap:anywhere}  /* длинные слова в плитках (05.12.2026) */
